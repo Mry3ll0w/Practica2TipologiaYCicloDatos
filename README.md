@@ -21,6 +21,7 @@ a través de su API con los que contiene el propio fichero?
 | `source/apartado2.py` | Apartado 2: listado de la ventana con `list=allimages`, seudonimización y `population.csv` |
 | `source/apartado3.py` | Apartado 3: muestra sistemática de 100 JPEG y metadatos del catálogo (`prop=imageinfo`) |
 | `source/apartado4.py` | Apartado 4: selección y descarga de 20 ficheros y lectura de sus metadatos con Pillow |
+| `source/apartado5.py` | Apartado 5: comparación de las tres fuentes de metadatos de los 20 ficheros |
 | `dataset/requests.csv` | Registro de todas las peticiones HTTP |
 | `dataset/population.csv` | Apartado 2: ficheros subidos en la ventana, con la autoría seudonimizada |
 | `dataset/sample.csv` | Apartado 3: muestra sistemática de 100 imágenes JPEG |
@@ -94,6 +95,24 @@ Requiere los ficheros del apartado 3. Selecciona 20 ficheros de la muestra de m�
 (los 10 menores con marca de cámara y los 10 menores sin ella), los descarga en `downloads/`
 (no se sube al repositorio; si ya existe con el SHA-1 esperado, no se vuelve a pedir), lee sus metadatos
 con Pillow y escribe `dataset/metadata_file.csv` y el bloque `files` de `results.json`.
+
+### Apartado 5
+
+```bash
+python source/apartado5.py            # resumen y bloque analysis de results.json
+python source/apartado5.py --detail   # además, la clasificación fichero a fichero
+```
+
+| Parámetro | Descripción |
+|---|---|
+| `--detail` | Muestra, para cada fichero y metadato, la categoría y los valores de cada fuente |
+| `--dataset` | Carpeta con los CSV (por defecto, `dataset/`) |
+| `--results` | `results.json` a actualizar (por defecto, el de la raíz) |
+
+No envía peticiones: solo lee `metadata_description.csv`, `metadata_exif_api.csv` y `metadata_file.csv`.
+Limpia y normaliza cada valor, aplica la regla de coincidencia de cada metadato (fechas por la precisión
+más gruesa, coordenadas con tolerancia de 0,0001°, altitud con 0,5 m, textos sin mayúsculas ni espacios
+sobrantes, autoría por seudónimo idéntico) y escribe el bloque `analysis.comparisons`.
 
 ### Política de uso de la API
 
