@@ -15,8 +15,8 @@ su metadato (ver coincide). Para cada fichero y metadato se asigna una categorí
     none                  ninguna fuente tiene valor
 
 Uso:
-    python source/apartado5.py            # resumen y bloque "analysis" de results.json
-    python source/apartado5.py --detail   # además, la clasificación fichero a fichero
+    python source/apartado5.py            # resumen + bloque "analysis" de results.json
+    python source/apartado5.py --detail   # anterior +la clasificación fichero a fichero
 """
 import argparse
 import html
